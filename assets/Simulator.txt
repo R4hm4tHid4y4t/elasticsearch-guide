@@ -1,0 +1,33 @@
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> go run main.go simulate 9200
+
+  ███████╗██╗      █████╗ ███████╗████████╗██╗ ██████╗
+  ██╔════╝██║     ██╔══██╗██╔════╝╚══██╔══╝██║██╔════╝
+  █████╗  ██║     ███████║███████╗   ██║   ██║██║
+  ██╔══╝  ██║     ██╔══██║╚════██║   ██║   ██║██║
+  ███████╗███████╗██║  ██║███████║   ██║   ██║╚██████╗
+  ╚══════╝╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝ ╚═════╝
+  📖  Elasticsearch Learning Guide — Pertemuan 7 | Powered by Go
+────────────────────────────────────────────────────────────────────
+
+🚀  ELASTICSEARCH SIMULATOR MODE
+
+  Simulator ini meniru Elasticsearch REST API tanpa perlu install ES!
+  Data disimpan di memory Go (in-memory store).
+
+  GET      http://localhost:9200/ Cluster info
+  GET      http://localhost:9200/_cat/indices?v List semua index
+  PUT      http://localhost:9200/{index} Buat index
+  DELETE   http://localhost:9200/{index} Hapus index
+  POST     http://localhost:9200/{index}/_create/{id} Tambah dokumen
+  GET      http://localhost:9200/{index}/_doc/{id} Ambil dokumen
+  GET      http://localhost:9200/{index}/_source/{id} Ambil source saja
+  POST     http://localhost:9200/{index}/_mget Multi get dokumen
+  POST     http://localhost:9200/{index}/_update/{id} Update dokumen
+  DELETE   http://localhost:9200/{index}/_doc/{id} Hapus dokumen
+  POST     http://localhost:9200/{index}/_search Search dokumen
+
+  📡 Simulator berjalan di http://localhost:9200
+  Coba: curl -X PUT http://localhost:9200/products
+
+  Tekan CTRL+C untuk berhenti.
+

@@ -1,0 +1,156 @@
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> go run main.go demo 9200
+
+  ███████╗██╗      █████╗ ███████╗████████╗██╗ ██████╗
+  ██╔════╝██║     ██╔══██╗██╔════╝╚══██╔══╝██║██╔════╝
+  █████╗  ██║     ███████║███████╗   ██║   ██║██║
+  ██╔══╝  ██║     ██╔══██║╚════██║   ██║   ██║██║
+  ███████╗███████╗██║  ██║███████║   ██║   ██║╚██████╗
+  ╚══════╝╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝ ╚═════╝
+  📖  Elasticsearch Learning Guide — Pertemuan 7 | Powered by Go
+────────────────────────────────────────────────────────────────────
+
+🤖  AUTO DEMO — Menguji semua API ke simulator
+  Target: http://localhost:9200
+
+  [ 1] GET → Cek status cluster
+       HTTP 200
+       {
+         "cluster_name": "elasticsearch-guide",
+         "name": "es-guide-node",
+         "tagline": "You Know, for Search (Simulated by Go)",
+         "version": {
+           "lucene_version": "9.10.0",
+           "number": "8.13.0-simulated"
+         }
+       }
+
+  [ 2] PUT → Buat index 'products'
+       HTTP 200
+       {
+         "acknowledged": true,
+         "index": "products",
+         "shards_acknowledged": true
+       }
+
+  [ 3] POST → Tambah dokumen id=1
+       HTTP 201
+       {
+         "_id": "1",
+         "_index": "products",
+         "_shards": {
+           "successful": 1,
+           "total": 1
+         },
+         "result": "created"
+       }
+
+  [ 4] POST → Tambah dokumen id=2
+       HTTP 201
+       {
+         "_id": "2",
+         "_index": "products",
+         "_shards": {
+           "successful": 1,
+           "total": 1
+         },
+         "result": "created"
+       }
+
+  [ 5] POST → Tambah dokumen id=3
+       HTTP 201
+       {
+         "_id": "3",
+         "_index": "products",
+         "_shards": {
+           "successful": 1,
+           "total": 1
+         },
+         "result": "created"
+       }
+
+  [ 6] GET → Get dokumen id=1
+       HTTP 200
+       {
+         "_id": "1",
+         "_index": "products",
+         "_source": {
+           "category": "programming",
+           "in_stock": true,
+           "name": "Buku Golang",
+           "price": 85000
+         },
+         "found": true
+       }
+
+  [ 7] GET → Get source id=2
+       HTTP 200
+       {
+         "category": "electronics",
+         "in_stock": false,
+         "name": "Laptop Gaming",
+         "price": 15000000
+       }
+
+  [ 8] POST → Multi get id=1,2
+       HTTP 200
+       null
+
+  [ 9] POST → Search 'Buku'
+       HTTP 200
+       null
+
+  [10] POST → Search dengan pagination
+       HTTP 200
+       null
+
+  [11] POST → Update harga id=1
+       HTTP 200
+       {
+         "_id": "1",
+         "_index": "products",
+         "result": "updated"
+       }
+
+  [12] GET → Get id=1 setelah update
+       HTTP 200
+       {
+         "_id": "1",
+         "_index": "products",
+         "_source": {
+           "category": "programming",
+           "in_stock": true,
+           "name": "Buku Golang",
+           "price": 79000
+         },
+         "found": true
+       }
+
+  [13] DELETE → Hapus dokumen id=2
+       HTTP 200
+       {
+         "_id": "2",
+         "_index": "products",
+         "result": "deleted"
+       }
+
+  [14] GET → List semua index
+       HTTP 200
+       [
+         {
+           "docs.count": 2,
+           "health": "green",
+           "index": "products",
+           "status": "open"
+         }
+       ]
+
+  [15] DELETE → Hapus index 'products'
+       HTTP 200
+       {
+         "acknowledged": true
+       }
+
+────────────────────────────────────────────────────────────────────
+  ✅ Demo selesai! Semua API Elasticsearch berhasil diuji.
+
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> 

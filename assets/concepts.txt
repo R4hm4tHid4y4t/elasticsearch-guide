@@ -1,0 +1,46 @@
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> go run main.go concepts
+
+  ███████╗██╗      █████╗ ███████╗████████╗██╗ ██████╗
+  ██╔════╝██║     ██╔══██╗██╔════╝╚══██╔══╝██║██╔════╝
+  █████╗  ██║     ███████║███████╗   ██║   ██║██║
+  ██╔══╝  ██║     ██╔══██║╚════██║   ██║   ██║██║
+  ███████╗███████╗██║  ██║███████║   ██║   ██║╚██████╗
+  ╚══════╝╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝ ╚═════╝
+  📖  Elasticsearch Learning Guide — Pertemuan 7 | Powered by Go
+────────────────────────────────────────────────────────────────────
+
+🔍  WHAT IS ELASTICSEARCH?
+
+  🗄️   Database system yang menggunakan RESTful API
+  ⚡  Dirancang untuk pencarian data yang sangat cepat
+  🔓  Open-source search and analytics engine
+  📄  Mendukung full-text search & analisis data skala besar secara real-time
+  🏗️   Dibangun di atas Apache Lucene
+
+🏛️  ARSITEKTUR ELASTICSEARCH
+
+
+  ┌──────────────────────────────────────────┐
+  │           ELASTICSEARCH CLUSTER          │
+  │                                          │
+  │  ┌──────────┐ ┌──────────┐ ┌──────────┐ │
+  │  │  NODE 1  │ │  NODE 2  │ │  NODE 3  │ │
+  │  │ (Master) │ │  (Data)  │ │  (Data)  │ │
+  │  └──────────┘ └──────────┘ └──────────┘ │
+  │                                          │
+  │  Setiap node menyimpan shard (pecahan    │
+  │  data) dan bisa berperan sebagai master  │
+  │  atau data node.                         │
+  └──────────────────────────────────────────┘
+
+🔄  ELASTICSEARCH VS DATABASE
+
+  Database              Elasticsearch            
+  ────────────────────────────────────────────────
+  Database              Index                    
+  Tabel                 Index                    
+  Column                Field / Attribute        
+  Row / Record          Document (JSON)          
+  Join                  Embedded Doc / Reference 
+  SQL                   JSON Query               
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> 

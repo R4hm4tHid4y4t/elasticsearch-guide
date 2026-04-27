@@ -1,0 +1,37 @@
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> go run main.go datatypes
+   
+  ███████╗██╗      █████╗ ███████╗████████╗██╗ ██████╗
+  ██╔════╝██║     ██╔══██╗██╔════╝╚══██╔══╝██║██╔════╝
+  █████╗  ██║     ███████║███████╗   ██║   ██║██║
+  ██╔══╝  ██║     ██╔══██║╚════██║   ██║   ██║██║
+  ███████╗███████╗██║  ██║███████║   ██║   ██║╚██████╗
+  ╚══════╝╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝ ╚═════╝
+  📖  Elasticsearch Learning Guide — Pertemuan 7 | Powered by Go
+────────────────────────────────────────────────────────────────────
+
+📦  TIPE DATA DI ELASTICSEARCH
+
+  Type                           Deskripsi                      Contoh JSON                        
+  ────────────────────────────────────────────────────────────────────────────────────────────────
+  String (text/keyword)          Data teks untuk pencarian      "name": "Buku Golang"              
+  Numeric (int/float/long)       Angka: integer, long, float, double "price": 10000                     
+  Date                           Tanggal dan waktu              "created_at": "2024-04-19 23:01:10"
+  Boolean                        Nilai true atau false          "in_stock": true                   
+  Geo-Point                      Data geospasial (lat, lon)     "location": {"lat":1.09,"lon":104.01}
+  Object                         Data nested/objek              "address": {"city": "Jakarta"}     
+  Array                          Kumpulan nilai sejenis         "tags": ["search","lucene"]        
+  Completion                     Optimized untuk autocomplete   "suggest": {"input": ["Buku"]}     
+  Rank/Token                     Custom scoring & tokenisasi    (advanced use)                     
+
+🔄  DYNAMIC MAPPING (JSON → Elasticsearch)
+
+  JSON Type                      → Elasticsearch Type
+  ────────────────────────────────────────────────────────────
+  null                           → Field tidak ditambahkan ke mapping
+  true / false                   → boolean
+  double (angka desimal)         → float
+  long (angka bulat)             → long
+  array                          → Tergantung tipe elemen pertama
+  string (format tanggal)        → date (jika date_detection = true)
+  string (angka)                 → long/float (jika numeric_detection = true)
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> 

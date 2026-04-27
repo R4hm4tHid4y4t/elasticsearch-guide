@@ -1,0 +1,52 @@
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> go run main.go advantages
+
+  ███████╗██╗      █████╗ ███████╗████████╗██╗ ██████╗
+  ██╔════╝██║     ██╔══██╗██╔════╝╚══██╔══╝██║██╔════╝
+  █████╗  ██║     ███████║███████╗   ██║   ██║██║
+  ██╔══╝  ██║     ██╔══██║╚════██║   ██║   ██║██║
+  ███████╗███████╗██║  ██║███████║   ██║   ██║╚██████╗
+  ╚══════╝╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝ ╚═════╝
+  📖  Elasticsearch Learning Guide — Pertemuan 7 | Powered by Go
+────────────────────────────────────────────────────────────────────
+
+✅  KEUNGGULAN ELASTICSEARCH
+
+  🔍  Fast & Relevant Full-Text Search
+      Pencarian teks penuh yang sangat cepat dan relevan
+
+  📝  Typo & Synonym Support
+      Mendukung fuzzy search (typo) dan stemming
+
+  📊  Real-Time Analytics
+      Analitik data secara real-time
+
+  📡  Horizontal Scalability
+      Mudah discale secara horizontal
+
+  🔧  Complex & Flexible Queries
+      Query yang kompleks dan fleksibel
+
+  💪  High Performance for Big Data
+      Performa tinggi untuk volume data besar
+
+🆚  ELASTICSEARCH VS MYSQL
+
+  Feature                MySQL              Elasticsearch       
+  ──────────────────────────────────────────────────────────────
+  Full-text search       Limited ❌          Very powerful ✅     
+  Autocomplete           Not native ❌       Native support ✅    
+  Fuzzy search (typos)   Difficult ❌        Supported ✅         
+  Scalability            Limited ❌          Easy to scale ✅     
+  Text search performance Slower ❌           Much faster ✅       
+
+
+🕐  KAPAN MENGGUNAKAN ELASTICSEARCH?
+
+  🛒  Product search di e-commerce (Tokopedia, Bukalapak)
+  📰  Mesin pencari dokumen / artikel
+  📈  Monitoring dashboard & real-time analytics
+  📋  Log management (ELK Stack)
+  💡  Fitur autocomplete & search relevance
+  🎬  Movie/Video search (Netflix)
+  ❓  Question search (StackOverflow)
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> 

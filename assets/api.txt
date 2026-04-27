@@ -1,0 +1,101 @@
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> go run main.go api
+
+  ███████╗██╗      █████╗ ███████╗████████╗██╗ ██████╗
+  ██╔════╝██║     ██╔══██╗██╔════╝╚══██╔══╝██║██╔════╝
+  █████╗  ██║     ███████║███████╗   ██║   ██║██║
+  ██╔══╝  ██║     ██╔══██║╚════██║   ██║   ██║██║
+  ███████╗███████╗██║  ██║███████║   ██║   ██║╚██████╗
+  ╚══════╝╚══════╝╚═╝  ╚═╝╚══════╝   ╚═╝   ╚═╝ ╚═════╝
+  📖  Elasticsearch Learning Guide — Pertemuan 7 | Powered by Go
+────────────────────────────────────────────────────────────────────
+
+📋  ELASTICSEARCH REST API CHEATSHEET
+  Base URL: http://localhost:9200
+
+
+🗂️  INDEX API
+  ────────────────────────────────────────────────────────────────
+
+  [PUT     ] Buat index baru
+  PUT /{index}
+  $ curl -X PUT 'http://localhost:9200/products'
+
+  [GET     ] Info index
+  GET /{index}
+  $ curl 'http://localhost:9200/products'
+
+  [GET     ] List semua index
+  GET /_cat/indices?v
+  $ curl 'http://localhost:9200/_cat/indices?v'
+
+  [DELETE  ] Hapus index
+  DELETE /{index}
+  $ curl -X DELETE 'http://localhost:9200/products'
+
+📄  DOCUMENT API
+  ────────────────────────────────────────────────────────────────
+
+  [POST    ] Tambah dokumen (aman)
+  POST /{index}/_create/{id}
+  $ curl -X POST 'http://localhost:9200/products/_create/1' \
+           -H 'Content-Type: application/json' \
+           -d '{"name":"Buku","price":10000,"created_at":"2024-04-19 23:01:10"}'
+
+  [GET     ] Ambil dokumen + metadata
+  GET /{index}/_doc/{id}
+  $ curl 'http://localhost:9200/products/_doc/1'
+
+  [GET     ] Ambil dokumen saja (tanpa metadata)
+  GET /{index}/_source/{id}
+  $ curl 'http://localhost:9200/products/_source/1'
+
+  [POST    ] Ambil banyak dokumen sekaligus
+  POST /{index}/_mget
+  $ curl -X POST 'http://localhost:9200/products/_mget' \
+           -H 'Content-Type: application/json' \
+           -d '{"ids":[1,2]}'
+
+  [POST    ] Update field tertentu
+  POST /{index}/_update/{id}
+  $ curl -X POST 'http://localhost:9200/products/_update/1' \
+           -H 'Content-Type: application/json' \
+           -d '{"doc":{"price":5000}}'
+
+  [DELETE  ] Hapus dokumen
+  DELETE /{index}/_doc/{id}
+  $ curl -X DELETE 'http://localhost:9200/products/_doc/1'
+
+🔍  SEARCH & PAGINATION API
+  ────────────────────────────────────────────────────────────────
+
+  [POST    ] Search berdasarkan field
+  POST /{index}/_search
+  $ curl -X POST 'http://localhost:9200/products/_search' \
+           -H 'Content-Type: application/json' \
+           -d '{"query":{"match":{"name":"Buku"}}}'
+
+  [POST    ] Search dengan pagination
+  POST /{index}/_search
+  $ curl -X POST 'http://localhost:9200/products/_search' \
+           -H 'Content-Type: application/json' \
+           -d '{"query":{"match":{"name":"Buku"}},"from":0,"size":5}'
+
+⚙️  MAPPING API
+  ────────────────────────────────────────────────────────────────
+
+  [PUT     ] Set date detection
+  PUT /{index}/_mapping
+  $ curl -X PUT 'http://localhost:9200/products/_mapping' \
+           -H 'Content-Type: application/json' \
+           -d '{"date_detection":true,"dynamic_date_formats":["YYYY-MM-dd HH:mm:ss"]}'
+
+  [PUT     ] Enable numeric detection
+  PUT /{index}/_mapping
+  $ curl -X PUT 'http://localhost:9200/products/_mapping' \
+           -H 'Content-Type: application/json' \
+           -d '{"numeric_detection":true}'
+
+  [GET     ] Lihat semua mapping
+  GET /{index}/_mapping
+  $ curl 'http://localhost:9200/products/_mapping'
+PS F:\SEMESTER 6\Topik Khusus\elasticsearch-guide> 
